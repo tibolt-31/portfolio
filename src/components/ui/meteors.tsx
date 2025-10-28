@@ -51,7 +51,7 @@ export const Meteors = ({
             top: "-60px",
             left: pos.left + "px",
             animationDelay: `${pos.delay}s`,
-            ["--meteor-duration" as any]: `${pos.duration}s`,
+            ["--meteor-duration" as string]: `${pos.duration}s`,
           }}
         />
       ))}

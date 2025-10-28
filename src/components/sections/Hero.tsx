@@ -22,7 +22,7 @@ export default function Hero({ onVisibilityChange }: { onVisibilityChange?: (out
 
         if (sectionRef.current) observer.observe(sectionRef.current);
         return () => observer.disconnect();
-    }, []);
+    }, [onVisibilityChange]);
 
     useEffect(() => {
         if (!buttonRef.current) return; // button not yet in DOM

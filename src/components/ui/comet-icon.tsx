@@ -4,7 +4,7 @@ import "../../styles/comet-icon.css";
 export const CometIcon = forwardRef<
     HTMLDivElement,
     React.HTMLAttributes<HTMLDivElement>
->(({ children, className, ...props }, ref) => {
+>(({ }, ref) => {
     return (
         <div className="body-icon position" ref={ref}>
             <div className="position tail">
@@ -61,4 +61,6 @@ export const CometIcon = forwardRef<
             </div>
         </div>
     );
-})
+});
+
+CometIcon.displayName = "CometIcon";

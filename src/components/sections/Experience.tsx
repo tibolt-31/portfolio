@@ -1,6 +1,6 @@
 import { GiStarSwirl } from "react-icons/gi";
-import { useState } from "react";
 import SpotlightCard from "../ui/SpotlightCard";
+import Image from "next/image";
 
 export default function Experiences() {
 
@@ -27,7 +27,7 @@ export default function Experiences() {
         {
             company: "WeFarmUp",
             title: "Fullstack web developer",
-            image: "assets/companies/wefarmup-logo.webp",
+            image: "/assets/companies/wefarmup-logo.webp",
             period: "Oct 2018 - Dec 2019 · 6 months",
         },
         {
@@ -38,7 +38,6 @@ export default function Experiences() {
         },
     ];
 
-    const [selected, setSelected] = useState(0);
 
 
     return (
@@ -48,16 +47,14 @@ export default function Experiences() {
             </div>
             <div className="grid grid-cols-2 gap-8">
                 {experiences.map(({ company, title, image, period }, i) => (
-                    <div onClick={() => setSelected(i)}>
-                        <SpotlightCard key={i} className="my-2 flex gap-4 p-2 items-center cursor-pointer" >
-                            <img src={image} className="w-16 h-16 rounded-2xl"></img>
-                            <div>
-                                <p className="font-bold text-xl">{title}</p>
-                                <p className="font-extralight">{company}</p>
-                                <p className="font-extralight">{period}</p>
-                            </div>
-                        </SpotlightCard>
-                    </div>
+                    <SpotlightCard key={i} className="my-2 flex gap-4 p-2 items-center cursor-pointer" >
+                        <Image width="64" height="64" alt="company_logo" src={image} className="w-16 h-16 rounded-2xl" />
+                        <div>
+                            <p className="font-bold text-xl">{title}</p>
+                            <p className="font-extralight">{company}</p>
+                            <p className="font-extralight">{period}</p>
+                        </div>
+                    </SpotlightCard>
                 ))}
             </div>
 

@@ -1,5 +1,6 @@
 import { GiStarSwirl } from "react-icons/gi";
 import { SpotlightCard } from "../ui/SpotlightCard";
+import Image from "next/image";
 
 export default function Education() {
     const educations = [
@@ -55,7 +56,7 @@ export default function Education() {
           ${i % 2 === 0 ? "mr-auto right-5" : "ml-auto left-5 "}`} spotlightColor="rgba(0, 229, 255, 0.2)">
                             <div className={`flex justify-between items-center gap-4 flex-row-reverse`}>
 
-                                <img src={educations[i].image} alt={`${school} logo`} className="w-16 h-16" />
+                                <Image width="64" height="64" src={educations[i].image} alt={`${school} logo`} className="w-16 h-16" />
                                 <div>
                                     <p ><span className="font-bold text-2xl">{school}</span> - <span className="font-light text-xl">{period}</span></p>
                                     <ul className="mt-3">

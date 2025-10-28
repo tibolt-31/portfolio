@@ -1,6 +1,6 @@
 import { addToast } from "@heroui/toast";
 import { Tooltip } from "@heroui/tooltip";
-import { IoLogoGithub, IoLogoLinkedin, IoIdCardOutline } from "react-icons/io5";
+import { IoLogoGithub, IoLogoLinkedin } from "react-icons/io5";
 import { MdContactMail } from "react-icons/md";
 
 export default function Stats() {
