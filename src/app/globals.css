@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/* ./app/../node_modules */
+@source '../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+
+/* Custom variants for dark mode */
+@custom-variant dark (&:is(.dark *));
+
+/* Inline theme with CSS variables for Tailwind 4 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
+
+  @keyframes orbit {
+    0% {
+      transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+    }
+
+    100% {
+      transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg));
+    }
+  }
+}
+
+/* Replace these with your custom colors */
+:root {
+  --radius: 0.625rem;
+
+  --background: #090040;
+  --foreground: #ffffff;
+
+  --card: #090040;
+  --card-foreground: #ffffff;
+
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+
+  --primary: #471396;
+  /* Blue example */
+  --primary-foreground: #ffffff;
+
+  --secondary: #FDCB00;
+  /* Yellow example */
+  --secondary-foreground: #111111;
+
+  --muted: #e5e7eb;
+  --muted-foreground: #c7cbd4;
+
+  --accent: #FDCB00;
+  /* Green example */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  /* Red */
+  --border: #adaeaf;
+  --input: #f9fafb;
+  --ring: #3b82f6;
+
+  --chart-1: #3b82f6;
+  --chart-2: #f59e0b;
+  --chart-3: #10b981;
+  --chart-4: #8b5cf6;
+  --chart-5: #ec4899;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #1d4ed8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #FDCB00;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: #3b82f6;
+
+  --color-success: #326242;
+  --color-warning: #facc15;
+  --color-danger: #ef4444;
+
+}
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@theme inline {
+  --animate-meteor-effect: meteor 15s linear infinite;
+
+  @keyframes meteor {
+    0% {
+      transform: rotate(215deg) translateX(-60px);
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: rotate(215deg) translateX(-100vh);
+      opacity: 0;
+    }
+  }
+}
+
+.bg-beams {
+  position: absolute;
+  top: 0;
+  height: 100dvh;
+  /* Enough to display splash beam animation at page bottom */
+  padding-bottom: 10px;
+}
+
+@keyframes ZRotate {
+  0% {
+    transform: rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+.rotateZ {
+  animation: ZRotate 20s linear infinite;
+}
+
+/* globals.css */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.section {
+  height: 70dvh;
+}
+
+.bg-success-50 {
+  background-color: var(--color-success);
+}
