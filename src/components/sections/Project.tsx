@@ -16,7 +16,7 @@ export default function Projects() {
     ];
 
     return (
-        <section className=" max-w-4xl mx-auto relative flex flex-col justify-center">
+        <section className="h-screen max-w-4xl mx-auto relative flex flex-col justify-center">
             <div className="flex mb-12">
                 <GiStarSwirl className="w-8 h-8 rotateZ transition-all mr-2" /><p className="text-3xl font-thin">My recent projects</p>
             </div>

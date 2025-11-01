@@ -41,7 +41,7 @@ export default function Experiences() {
 
 
     return (
-        <section className="section max-w-4xl mx-auto relative flex flex-col justify-center">
+        <section className="max-w-4xl mx-auto relative flex flex-col justify-center">
             <div className="flex mb-12">
                 <GiStarSwirl className="w-8 h-8 rotateZ transition-all mr-2" /><p className="text-3xl font-thin"> My professional journey</p>
             </div>

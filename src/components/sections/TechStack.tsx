@@ -35,7 +35,7 @@ export default function TechStack() {
     }, []);
 
     return (
-        <section className="section relative max-w-4xl mx-auto flex flex-col justify-center">
+        <section className="h-screen relative max-w-4xl mx-auto flex flex-col justify-center">
             <div className="flex mb-8">
                 <GiStarSwirl className="w-8 h-8 rotateZ transition-all mr-2" /><p className="text-3xl font-thin"> My tech stack</p>
             </div>

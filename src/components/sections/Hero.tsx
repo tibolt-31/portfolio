@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Rive from "@rive-app/react-canvas";
+import { useRive } from "@rive-app/react-canvas";
 import { InteractiveHoverButton } from "../ui/interactive-hover-button";
 import Stats from "../ui/stats";
 import { gsap } from "gsap";
@@ -9,6 +9,13 @@ export default function Hero({ onVisibilityChange }: { onVisibilityChange?: (out
     const sectionRef = useRef<HTMLDivElement>(null);
     const [isHeroOutOfView, setIsHeroOutOfView] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
+    const STATE_MACHINE = "State Machine 1";
+
+    const { rive, RiveComponent } = useRive({
+        src: "/portfolio.riv", // your file path
+        stateMachines: STATE_MACHINE,
+        autoplay: true,
+    });
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -44,6 +51,23 @@ export default function Hero({ onVisibilityChange }: { onVisibilityChange?: (out
         }
     }, [isHeroOutOfView]);
 
+    useEffect(() => {
+        if (!rive) return;
+
+        const handleMouseMove = (e: MouseEvent) => {
+            // Here, we’ll just control the animation playback manually
+            // since we can't use inputs inside the state machine
+            const { innerWidth, innerHeight } = window;
+            const x = e.clientX / innerWidth;
+            const y = e.clientY / innerHeight;
+
+            rive.play(STATE_MACHINE);
+        };
+
+        window.addEventListener("mousemove", handleMouseMove);
+        return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, [rive]);
+
     return (
         <section className="h-screen flex flex-col justify-center snap-center">
             <div className="max-w-4xl mx-auto">
@@ -56,7 +80,7 @@ export default function Hero({ onVisibilityChange }: { onVisibilityChange?: (out
                         overflow: "hidden",
                     }}
                 >
-                    <Rive src="/portfolio.riv" />
+                    <RiveComponent />
                 </div>
 
                 {/* Headings */}
